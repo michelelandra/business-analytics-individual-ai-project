@@ -286,7 +286,7 @@ Autonomous execution is in [`autonomous/`](autonomous/).
 | [`dashboard/build_dashboard.py`](dashboard/build_dashboard.py) | Regenerates the dashboard from saved artifacts |
 | [`models/`](models/) | Post-test reconstructed Models A and B, schema and manifest |
 | [`data/README.md`](data/README.md) | Dataset documentation |
-| `reflection.md` | **Pending** — one-page personal reflection (not yet written) |
+| [`reflection.md`](reflection.md) | One-page personal reflection (deliverable 4) |
 
 **The Autonomous execution.** The Autonomous run was produced independently of
 the Guided run and is copied here under [`autonomous/`](autonomous/); its notes
@@ -356,11 +356,10 @@ The repository is organised around the four required deliverables:
 | 1 | Agent code and supporting analysis | [`src/my_analysis/`](src/my_analysis/), [`autonomous/`](autonomous/), [`results/`](results/) |
 | 2 | README explaining the repository | [`README.md`](README.md) (this file) |
 | 3 | Error analysis | [`error_analysis.md`](error_analysis.md) |
-| 4 | One-page personal reflection | `reflection.md` — **pending, not yet written** |
+| 4 | One-page personal reflection | [`reflection.md`](reflection.md) |
 
-Deliverable 4 is still outstanding. It must follow the course syllabus reflection
-points and be written by the author; it is deliberately not fabricated here, and
-no link is given until the file exists.
+Deliverable 4 is included as [`reflection.md`](reflection.md). It follows the
+course syllabus reflection points and was written by the author.
 
 **What is not the submission ZIP.** `report_evidence_package.zip` is an older
 evidence archive that predates the latest documentation edits. It is excluded
