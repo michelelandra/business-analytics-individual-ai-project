@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Individual AI Project &mdash; Business Analytics | Michele Landra</title>
+<meta name="description" content="A pre-specified comparison of customer attributes versus previous-campaign information for bank term-deposit prediction, executed by AI coding agents and independently verified.">
+<style>
+:root{
+  --bg:#070a0f;
+  --bg-2:#090d14;
+  --card:#101722;
+  --line:rgba(148,163,184,.14);
+  --line-strong:rgba(148,163,184,.26);
+  --text:#e8eef8;
+  --muted:#a3b2c7;
+  --faint:#7c8ba1;
+  --teal:#5eead4;
+  --teal-dim:rgba(94,234,212,.13);
+  --blue:#7aa2ff;
+  --violet:#c4b5fd;
+  --amber:#f5b461;
+  --red:#fb7185;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 24px 60px -32px rgba(0,0,0,.8);
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(1100px 620px at 8% -12%,rgba(94,234,212,.09),transparent 60%),
+    radial-gradient(900px 520px at 98% 2%,rgba(122,162,255,.10),transparent 58%),
+    radial-gradient(800px 500px at 70% 100%,rgba(196,181,253,.05),transparent 62%),
+    var(--bg);
+  font:16px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--teal);color:#04211d;font-weight:650;
+  padding:12px 18px;border-radius:0 0 var(--radius-sm) 0;text-decoration:none;
+}
+.skip:focus{left:0}
+
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+
+.site-header{border-bottom:1px solid var(--line);background:rgba(7,10,15,.72)}
+.site-header .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--display);font-weight:650;font-size:.95rem;
+  letter-spacing:.01em;color:var(--text);text-decoration:none;
+}
+.brand .dot{
+  width:9px;height:9px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 0 4px rgba(94,234,212,.15);flex:none;
+}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:.86rem;
+  padding:6px 10px;border-radius:999px;border:1px solid transparent;
+}
+.nav a:hover{color:var(--text);background:rgba(148,163,184,.08)}
+.nav a:focus-visible{color:var(--text)}
+
+.hero{padding:88px 0 56px}
+.eyebrow{
+  display:inline-block;margin:0 0 18px;
+  font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);
+  border:1px solid rgba(94,234,212,.28);background:var(--teal-dim);
+  padding:6px 12px;border-radius:999px;
+}
+h1{
+  font-family:var(--display);font-weight:680;
+  font-size:clamp(2rem,5.2vw,3.35rem);line-height:1.12;
+  letter-spacing:-.02em;margin:0 0 20px;max-width:22ch;
+}
+.lead{
+  margin:0 0 14px;max-width:64ch;
+  font-size:clamp(1rem,1.6vw,1.14rem);color:var(--muted);
+}
+.lead strong{color:var(--text);font-weight:620}
+
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 20px;border-radius:var(--radius-sm);
+  font-size:.93rem;font-weight:620;text-decoration:none;
+  border:1px solid var(--line-strong);color:var(--text);
+  background:rgba(148,163,184,.06);
+  transition:background .15s ease,border-color .15s ease;
+}
+.btn:hover{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.4)}
+.btn-primary{
+  background:linear-gradient(180deg,rgba(94,234,212,.22),rgba(94,234,212,.1));
+  border-color:rgba(94,234,212,.45);color:#d8fff9;
+}
+.btn-primary:hover{background:linear-gradient(180deg,rgba(94,234,212,.3),rgba(94,234,212,.14))}
+.btn .arrow{font-family:var(--mono);opacity:.75}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.section-head{margin-bottom:28px}
+.section-num{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--faint);display:block;margin-bottom:10px;
+}
+h2{
+  font-family:var(--display);font-weight:660;
+  font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.25;
+  letter-spacing:-.01em;margin:0 0 12px;max-width:30ch;
+}
+.section-head p{margin:0;color:var(--muted);max-width:70ch}
+
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+.card{
+  background:linear-gradient(180deg,rgba(19,27,39,.92),rgba(12,18,27,.96));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);
+}
+.card h3{
+  font-family:var(--display);font-weight:620;font-size:1rem;
+  margin:0 0 10px;letter-spacing:.005em;
+}
+.card p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.card p:last-child{margin-bottom:0}
+.card .tag{
+  display:inline-block;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;
+  border-radius:999px;margin-bottom:12px;
+}
+.tag-a{background:rgba(122,162,255,.13);color:var(--blue);border:1px solid rgba(122,162,255,.28)}
+.tag-b{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(94,234,212,.28)}
+.tag-c{background:rgba(196,181,253,.13);color:var(--violet);border:1px solid rgba(196,181,253,.28)}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem}
+caption{
+  caption-side:top;text-align:left;padding:18px 20px 8px;
+  color:var(--muted);font-size:.84rem;
+}
+th,td{padding:13px 20px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--faint);font-weight:500;
+  border-bottom:1px solid var(--line-strong);
+}
+tbody tr:last-child td{border-bottom:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.model-name{font-weight:650}
+.model-note{display:block;font-size:.76rem;color:var(--faint);font-weight:400;margin-top:2px;max-width:26ch}
+tr.diagnostic td{color:var(--muted)}
+
+.highlight{
+  margin-top:16px;padding:24px;border-radius:var(--radius);
+  border:1px solid rgba(94,234,212,.32);
+  background:linear-gradient(180deg,rgba(94,234,212,.10),rgba(94,234,212,.03));
+}
+.highlight .label{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);display:block;margin-bottom:10px;
+}
+.highlight .value{
+  font-family:var(--display);font-weight:680;
+  font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.1;
+  letter-spacing:-.02em;color:#d8fff9;font-variant-numeric:tabular-nums;
+}
+.highlight .detail{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+.highlight code{
+  font-family:var(--mono);font-size:.86em;color:var(--text);
+  background:rgba(148,163,184,.1);padding:2px 6px;border-radius:6px;
+}
+
+.caveats{
+  margin-top:22px;padding:0;list-style:none;
+  display:grid;gap:12px;
+}
+.caveats li{
+  position:relative;padding:14px 16px 14px 44px;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:rgba(148,163,184,.04);color:var(--muted);font-size:.9rem;
+}
+.caveats li::before{
+  content:"";position:absolute;left:18px;top:20px;
+  width:8px;height:8px;border-radius:2px;background:var(--amber);
+}
+.caveats strong{color:var(--text);font-weight:620}
+
+.feature{
+  display:grid;gap:24px;align-items:center;
+  grid-template-columns:1fr auto;
+  padding:28px;border-radius:var(--radius);
+  border:1px solid rgba(94,234,212,.3);
+  background:
+    radial-gradient(600px 200px at 0% 0%,rgba(94,234,212,.12),transparent 70%),
+    linear-gradient(180deg,rgba(19,27,39,.94),rgba(12,18,27,.97));
+  box-shadow:var(--shadow);
+}
+.feature h3{font-family:var(--display);font-size:1.15rem;font-weight:650;margin:0 0 10px}
+.feature p{margin:0;color:var(--muted);font-size:.93rem;max-width:58ch}
+
+a.card-link{display:block;text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+a.card-link:hover{border-color:var(--line-strong)}
+a.card-link .doc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+a.card-link h3{color:var(--text);margin-bottom:8px}
+a.card-link .doc-head span{font-family:var(--mono);font-size:.72rem;color:var(--faint);white-space:nowrap}
+a.card-link:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a.card-link:hover h3{color:var(--teal)}
+
+code.inline{
+  font-family:var(--mono);font-size:.86em;
+  background:rgba(148,163,184,.1);padding:2px 6px;border-radius:6px;color:var(--text);
+  overflow-wrap:anywhere;
+}
+.highlight code{overflow-wrap:anywhere}
+pre{
+  margin:14px 0 0;padding:16px 18px;overflow-x:auto;
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:rgba(7,10,15,.75);
+  font-family:var(--mono);font-size:.84rem;line-height:1.6;color:#cfe0f2;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+pre code{font-family:inherit}
+ul.plain{margin:0;padding-left:20px;color:var(--muted);font-size:.93rem}
+ul.plain li{margin-bottom:8px}
+ul.plain li:last-child{margin-bottom:0}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:36px 0 56px;color:var(--faint);font-size:.85rem;
+}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer p{margin:0}
+footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+footer a:hover{color:var(--teal)}
+
+@media (max-width:720px){
+  .hero{padding:60px 0 44px}
+  .feature{grid-template-columns:1fr}
+  .nav{width:100%}
+  section{padding:44px 0}
+}
+@media (max-width:520px){
+  pre{font-size:.74rem;padding:14px}
+  .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Individual AI Project</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#overview">Overview</a>
+      <a href="#findings">Findings</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#documentation">Documents</a>
+      <a href="#reproducibility">Code</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Individual AI Project &middot; Business Analytics</p>
+      <h1 id="hero-title">Does campaign history improve term-deposit targeting?</h1>
+      <p class="lead">
+        A pre-specified comparison of two nested models on the UCI Bank Marketing dataset,
+        specified in a frozen experimental plan.
+        <strong>Model A</strong> uses customer characteristics only; <strong>Model B</strong> adds
+        information from previous marketing campaigns. The target of the study is the
+        <em>difference</em> between them, not the accuracy of either model alone.
+      </p>
+      <p class="lead">
+        The analysis was executed twice by AI coding agents &mdash; once under explicit step-by-step
+        instruction and once autonomously &mdash; then independently verified against the frozen
+        predictions and the raw data.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="dashboard/project_dashboard.html">
+          Explore interactive dashboard <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn" href="https://github.com/michelelandra/business-analytics-individual-ai-project" rel="noopener">
+          View GitHub repository <span class="arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01 &mdash; Project overview</span>
+        <h2 id="overview-title">Two information sets, one frozen split</h2>
+        <p>
+          The question is deliberately comparative: how much does previous-campaign information
+          add over customer characteristics, when evaluated on a later time period?
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag tag-a">Model A</span>
+          <h3>Customer characteristics only</h3>
+          <p>
+            Age, account balance and six customer attributes. This is the baseline: what can be
+            known about a customer before any contact is attempted.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-b">Model B</span>
+          <h3>A + previous-campaign information</h3>
+          <p>
+            Adds <code class="inline">previous</code> and <code class="inline">poutcome_derived</code>,
+            describing the outcome of earlier campaigns. The primary test asks whether this addition
+            improves ranking on held-out later data.
+          </p>
+        </article>
+        <article class="card">
+          <span class="tag tag-c">Model C &mdash; diagnostic</span>
+          <h3>B + call duration</h3>
+          <p>
+            Duration is recorded only <em>after</em> the call ends, so a model using it cannot support
+            a pre-call decision. Model C exists solely to measure how much of the outcome is encoded in
+            call timing. It is <strong>never an operational model</strong>.
+          </p>
+        </article>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:16px">
+        <article class="card">
+          <h3>Guided and Autonomous runs</h3>
+          <p>
+            Both executions followed the same frozen experimental plan. Models A and B produced
+            bit-identical test predictions across the two runs. Model C is <em>not</em> directly
+            comparable, because the two runs used different hyperparameter-search grids.
+          </p>
+        </article>
+        <article class="card">
+          <h3>What is reported</h3>
+          <p>
+            The primary result is the one-shot chronological test evaluation. Random-split analyses
+            are secondary sensitivity checks only: they mix time periods between training and
+            evaluation, so they are optimistic by construction and do not replace the primary result.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="findings" aria-labelledby="findings-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02 &mdash; Key findings</span>
+        <h2 id="findings-title">A small but consistent improvement in ranking</h2>
+        <p>
+          Primary chronological test block: 6,783 rows, 2,669 positives, observed positive rate
+          39.35%. Figures are copied from
+          <code class="inline">results/guided/test/test_metrics.csv</code>.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>Chronological test performance by model (frozen evaluation, single run).</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">ROC-AUC</th>
+              <th scope="col">Avg precision</th>
+              <th scope="col">Brier</th>
+              <th scope="col">Lift@10%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="model-name">A</span><span class="model-note">customer characteristics</span></td>
+              <td class="num">0.5556</td>
+              <td class="num">0.4379</td>
+              <td class="num">0.3427</td>
+              <td class="num">1.1920</td>
+            </tr>
+            <tr>
+              <td><span class="model-name">B</span><span class="model-note">A + previous campaigns</span></td>
+              <td class="num">0.5858</td>
+              <td class="num">0.4670</td>
+              <td class="num">0.3424</td>
+              <td class="num">1.3644</td>
+            </tr>
+            <tr class="diagnostic">
+              <td><span class="model-name">C</span><span class="model-note">diagnostic &middot; leakage &middot; not deployable</span></td>
+              <td class="num">0.7674</td>
+              <td class="num">0.6194</td>
+              <td class="num">0.3380</td>
+              <td class="num">1.7355</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight">
+        <span class="label">Primary comparison &middot; B minus A</span>
+        <p class="value">&Delta; ROC-AUC = +0.03019681</p>
+        <p class="detail">
+          95% paired-bootstrap confidence interval
+          <code>[0.02608477, 0.03426656]</code> &mdash; 2,000 resamples, seed 42.
+          The whole interval lies above zero, so the pre-specified classification is
+          <strong>H0 rejected, materially relevant</strong>. Source:
+          <code>results/guided/test/hypothesis_tests_test.json</code>.
+        </p>
+        <p class="detail">
+          An independently written recompute script reports
+          <strong>77 of 77 automated checks passed</strong> against the frozen artifacts.
+        </p>
+      </div>
+
+      <ul class="caveats">
+        <li>
+          <strong>Severe probability miscalibration.</strong> The test observed positive rate is about
+          <strong>39.3%</strong>, while Model B's mean predicted probability is about
+          <strong>6.8%</strong> (Model A: about 6.9%). The models rank customers usefully but do not
+          output usable probabilities. Brier scores must not be quoted without this caveat.
+        </li>
+        <li>
+          <strong>Model C is not deployable.</strong> It uses call duration, which is unknown before a
+          call is made. Its scores measure information leakage, not usefulness.
+        </li>
+        <li>
+          <strong>The chronological-order diagnostic is INCONCLUSIVE.</strong> One forward month skip
+          and zero reversals were observed, and the record year cannot be recovered from the data.
+          Strict time ordering rests on a documented human adjudication, not a proven fact.
+        </li>
+        <li>
+          <strong>This is an association, not a causal effect.</strong> A higher score does not
+          establish that contacting a customer because of it would change their behaviour.
+        </li>
+        <li>
+          <strong>The 77 checks are automated, not 77 independent manual verifications.</strong> They
+          establish reproducibility of the reported numbers, not the correctness of the modelling
+          pipeline.
+        </li>
+        <li>
+          <strong>Not deployment-ready.</strong> Model B is a ranking prototype with a documented
+          probability-scale defect, evaluated on one chronological split of one dataset.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="dashboard" aria-labelledby="dashboard-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03 &mdash; Interactive dashboard</span>
+        <h2 id="dashboard-title">Explore the evidence directly</h2>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Project dashboard</h3>
+          <p>
+            Calibration curves, bootstrap forest plots, the split design, the workflow comparison and
+            the full error ledger &mdash; rendered from the saved artifacts. The document is fully
+            self-contained: it loads no external scripts, fonts or trackers, and works offline.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="dashboard/project_dashboard.html">
+          Open dashboard <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="documentation" aria-labelledby="documentation-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04 &mdash; Documentation</span>
+        <h2 id="documentation-title">The written deliverables</h2>
+        <p>Each document is published in the repository and rendered by GitHub.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <a class="card card-link" href="https://github.com/michelelandra/business-analytics-individual-ai-project/blob/main/README.md" rel="noopener">
+          <div class="doc-head"><h3>README and methodology</h3><span>README.md</span></div>
+          <p>
+            Research question, frozen design, verified metrics, secondary analyses, verification
+            status, provenance and the inference setup.
+          </p>
+        </a>
+        <a class="card card-link" href="https://github.com/michelelandra/business-analytics-individual-ai-project/blob/main/error_analysis.md" rel="noopener">
+          <div class="doc-head"><h3>Error Analysis</h3><span>error_analysis.md</span></div>
+          <p>
+            Standalone review of the documented errors, where they occurred, how they were detected,
+            how they were corrected and what remains unverified.
+          </p>
+        </a>
+        <a class="card card-link" href="https://github.com/michelelandra/business-analytics-individual-ai-project/blob/main/reflection.md" rel="noopener">
+          <div class="doc-head"><h3>Personal Reflection</h3><span>reflection.md</span></div>
+          <p>
+            One-page reflection on what went wrong, why, what was learned, and what this implies for
+            relying on AI agents in analytical work.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="reproducibility" aria-labelledby="reproducibility-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">05 &mdash; Reproducibility</span>
+        <h2 id="reproducibility-title">Code, data and evidence are public</h2>
+        <p>
+          The repository contains the full analysis code, the documented dataset, saved evidence,
+          integrity manifests and the verification scripts.
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Rebuild the environment</h3>
+          <p>
+            Dependencies are pinned in <code class="inline">uv.lock</code>. With
+            <code class="inline">uv</code> installed and Python 3.13 available:
+          </p>
+<pre><code>uv sync --frozen</code></pre>
+          <p style="margin-top:12px">
+            <code class="inline">--frozen</code> installs exactly the pinned versions and leaves the
+            lockfile untouched.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Score with the saved models</h3>
+          <p>
+            Reconstructed Models A and B are exported as
+            <code class="inline">models/A.joblib</code> and <code class="inline">models/B.joblib</code>,
+            with a documented input schema and an example CSV:
+          </p>
+<pre><code>uv run python -m my_analysis.predict \
+  --input models/example_customer.csv</code></pre>
+          <p style="margin-top:12px">
+            These are post-test usability artifacts. They change no reported result, and the scores
+            are for ranking only.
+          </p>
+        </article>
+      </div>
+
+      <p style="margin-top:22px;color:var(--muted);font-size:.93rem">
+        Full source, results and verification records:
+        <a href="https://github.com/michelelandra/business-analytics-individual-ai-project" rel="noopener">github.com/michelelandra/business-analytics-individual-ai-project</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--muted)">Michele Landra</strong> &middot; Business Analytics</p>
+    <p>Academic project &mdash; not a production prediction service. No tracking, cookies or external requests.</p>
+  </div>
+</footer>
+
+</body>
+</html>
